@@ -1,0 +1,22 @@
+import mongoose, { Schema, Document } from "mongoose";
+
+export interface IHabit extends Document {
+  userId: mongoose.Types.ObjectId;
+  title: string;
+  streak: number;
+  completions: Date[];
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const HabitSchema: Schema = new Schema(
+  {
+    userId: { type: Schema.Types.ObjectId, ref: "User", required: true },
+    title: { type: String, required: true },
+    streak: { type: Number, default: 0 },
+    completions: [{ type: Date }],
+  },
+  { timestamps: true }
+);
+
+export default mongoose.models.Habit || mongoose.model<IHabit>("Habit", HabitSchema);
