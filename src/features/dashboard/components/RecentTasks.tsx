@@ -20,6 +20,7 @@ export function RecentTasks({ tasks = [] }: RecentTasksProps) {
           <div className="flex flex-col items-center justify-center py-6 text-center">
             <p className="text-sm text-muted-foreground mb-4">No tasks found.</p>
             <Link 
+              prefetch={true}
               href="/tasks"
               className="text-xs font-semibold text-primary hover:underline"
             >
